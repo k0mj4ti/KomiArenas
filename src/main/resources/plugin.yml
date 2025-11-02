@@ -1,0 +1,13 @@
+name: KomiArenas
+version: '1.0'
+main: me.komi.komiArenas.KomiArenas
+api-version: '1.21'
+commands:
+  komiarena:
+    description: "Main command"
+    usage: /<command>
+    aliases:
+      - ka
+      - karena
+      - arena
+      - komia

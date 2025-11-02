@@ -1,0 +1,7 @@
+me\komi\komiArenas\messages\Messages.class
+me\komi\komiArenas\data\ArenaData.class
+me\komi\komiArenas\KomiArenas.class
+me\komi\komiArenas\listeners\PlayerMoveListener.class
+me\komi\komiArenas\managers\ArenaManager.class
+me\komi\komiArenas\commands\komiarena.class
+me\komi\komiArenas\data\ArenaType.class
