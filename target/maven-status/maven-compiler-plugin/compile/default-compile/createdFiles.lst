@@ -1,7 +1,14 @@
+me\komi\komiArenas\managers\ArenaManager$SavedInventory.class
+me\komi\komiArenas\items\AllItems.class
+me\komi\komiArenas\data\PlayerSession.class
+me\komi\komiArenas\commands\komiarena.class
+me\komi\komiArenas\managers\ConfigManager.class
 me\komi\komiArenas\messages\Messages.class
 me\komi\komiArenas\data\ArenaData.class
 me\komi\komiArenas\KomiArenas.class
 me\komi\komiArenas\listeners\PlayerMoveListener.class
+me\komi\komiArenas\listeners\EntityDamageByEntityListener.class
 me\komi\komiArenas\managers\ArenaManager.class
-me\komi\komiArenas\commands\komiarena.class
+me\komi\komiArenas\listeners\EntityDamageListener.class
 me\komi\komiArenas\data\ArenaType.class
+me\komi\komiArenas\data\PlayerData.class

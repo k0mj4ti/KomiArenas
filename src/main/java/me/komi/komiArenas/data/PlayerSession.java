@@ -4,15 +4,19 @@ public class PlayerSession {
     private Integer sessionKills;
     private Integer sessionAssist;
     private boolean inCombat;
-    public PlayerSession(){
+    private ArenaData arenaData;
+
+    public PlayerSession(ArenaData arenaData){
         this.sessionKills = 0;
         this.sessionAssist = 0;
         this.inCombat = false;
+        this.arenaData = arenaData;
     }
-    public PlayerSession(Integer sessionKills, Integer sessionAssist, boolean inCombat){
+    public PlayerSession(Integer sessionKills, Integer sessionAssist, boolean inCombat, ArenaData arenaData){
         this.sessionKills = sessionKills;
         this.sessionAssist = sessionAssist;
         this.inCombat = inCombat;
+        this.arenaData = arenaData;
     }
 
     public Integer getSessionKills() {
@@ -42,5 +46,13 @@ public class PlayerSession {
 
     public void setInCombat(boolean inCombat) {
         this.inCombat = inCombat;
+    }
+
+    public ArenaData getArenaData() {
+        return arenaData;
+    }
+
+    public void setArenaData(ArenaData arenaData) {
+        this.arenaData = arenaData;
     }
 }

@@ -1,5 +1,6 @@
 package me.komi.komiArenas.managers;
 
+import me.komi.komiArenas.data.ArenaData;
 import me.komi.komiArenas.data.ArenaType;
 import me.komi.komiArenas.data.PlayerData;
 import me.komi.komiArenas.data.PlayerSession;
@@ -13,6 +14,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
+import java.lang.foreign.Arena;
 import java.util.HashMap;
 import java.util.UUID;
 
@@ -28,12 +30,12 @@ public class ArenaManager {
         this.allItems = allItems;
     }
 
-    public void joinArena(UUID uuid, ArenaType arenaType){
+    public void joinArena(UUID uuid, ArenaType arenaType, ArenaData arenaData){
 
         if (sessionPlayers.containsKey(uuid)) return;
 
         Player player = Bukkit.getPlayer(uuid);
-        sessionPlayers.put(player.getUniqueId(), new PlayerSession());
+        sessionPlayers.put(player.getUniqueId(), new PlayerSession(arenaData));
         PlayerInventory inventory = player.getInventory();
         savedInventorys.put(player.getUniqueId(), new SavedInventory(inventory.getContents(), inventory.getArmorContents(), inventory.getItemInMainHand()));
         inventory.clear();
@@ -57,7 +59,7 @@ public class ArenaManager {
         player.setFoodLevel(20);
         player.setSaturation(10);
     }
-    public void leaveArena(UUID uuid, boolean death){
+    public void leaveArena(UUID uuid, boolean death, ArenaData arenaData){
         if (!sessionPlayers.containsKey(uuid)) return;
         PlayerSession session = sessionPlayers.get(uuid);
         if (session.isInCombat()){
@@ -72,6 +74,7 @@ public class ArenaManager {
             playerData.addAssists(session.getSessionKills());
             if (death){
                 playerData.addDeath();
+                player.teleport(arenaData.getRespawnPoint());
             }
         }
 
@@ -145,6 +148,9 @@ public class ArenaManager {
             this.armor = armor;
             this.offHand = offHand;
         }
+    }
+    public PlayerSession getSession(UUID uuid){
+        return sessionPlayers.get(uuid);
     }
 }
 
